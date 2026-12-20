@@ -229,7 +229,7 @@ El repo público funciona como portafolio si cada fase deja evidencia visible y 
 **Para el portafolio**
 
 - README con diagrama de arquitectura, badges del pipeline, índice por fases y la tabla de equivalencias GitLab a GitHub.
-- Vulnerabilidades sembradas claramente rotuladas como intencionales, en un PR demo/fase-N por fase que queda abierto y en rojo como evidencia; los secretos falsos usan patrones claramente ficticios para no chocar con la push protection de GitHub.
+- Vulnerabilidades sembradas claramente rotuladas como intencionales, en un PR demo-vulnerabilities/phase-N por fase que queda abierto y en rojo como evidencia; los secretos falsos usan patrones claramente ficticios para no chocar con la push protection de GitHub.
 - Resultados visibles: SARIF en la pestaña Security, imágenes firmadas en GHCR y releases con SBOM adjunto.
 - Una nota por fase en `docs/phases/` con qué se plantó, qué detectó cada herramienta y cómo se corrigió.
 

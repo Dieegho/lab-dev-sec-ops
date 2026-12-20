@@ -35,7 +35,7 @@ Seeded issue options considered: SQL injection caught by a test (chosen), `eval(
 
 ## Seeded vulnerability
 
-- **What:** in branch `demo/fase-1`, the `GET /notes?q=` handler builds its SQL by string concatenation, marked `INTENTIONALLY VULNERABLE (phase 1)`.
+- **What:** in branch `demo-vulnerabilities/phase-1`, the `GET /notes?q=` handler builds its SQL by string concatenation, marked `INTENTIONALLY VULNERABLE (phase 1)`.
 - **Attack:** `q=' OR '1'='1` breaks out of the string literal and rewrites the query; the resulting `LIKE '%'` matches every title, so every note is returned (OWASP A03 Injection).
 - **Detection:** the security regression test fails, so the `test` job fails, so `ci-ok` fails. The pull request stays open and red as evidence; it is never merged.
 - **Fix:** the parameterized query that lives in `main` (`WHERE title LIKE ?` with a bound value).
@@ -49,7 +49,7 @@ Threat model entry T1: Information disclosure through SQL injection in the notes
 ## Exit criteria
 
 - [ ] PR to `main` with the app, tests, Dockerfile, CI and docs: `ci-ok` green.
-- [ ] PR from `demo/fase-1` with the seeded injection: `test` and `ci-ok` red, left open.
+- [ ] PR from `demo-vulnerabilities/phase-1` with the seeded injection: `test` and `ci-ok` red, left open.
 - [ ] ADR 0001 records the stack and test runner, including the enterprise alternative.
 - [ ] Threat model, glossary and README exist; this note links the demo PR and records the result.
 
