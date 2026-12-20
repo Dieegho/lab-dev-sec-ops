@@ -18,7 +18,7 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 - Each phase starts with a short spec in `docs/fases/fase-NN.md` (scope, what to seed, exit criteria), then an implementation plan, then execution.
 - A phase is done when: a vulnerability or misconfiguration was seeded, the pipeline detected and blocked it, the fix is documented in the phase note, and every new tool has an ADR. The phase note also states which threat from the threat model the phase mitigates.
 - This is a learning lab: when adding a security control, briefly explain what it protects against and why it is placed at that point of the pipeline.
-- Talk to the user in Spanish. Everything committed to the repo (code, comments, docs, commit messages) is in English.
+- Talk to the user in Spanish. Everything committed to the repo (code, comments, docs, commit messages) is in English, except `docs/learnings/`.
 
 ## Git
 
@@ -31,7 +31,9 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 - ADRs: `docs/adr/NNNN-short-title.md`, one per tool or significant decision. Sections: Context, Decision, Alternatives considered (include the enterprise option from the plan's catalog), Consequences. Read existing ADRs before proposing a change that touches them; add a new ADR to supersede one instead of rewriting it.
 - Glossary: `docs/glossary.md`. Add every new security term the first time it appears (e.g. SAST, SBOM, VEX, OIDC). Keep entries to one or two lines.
 - Phase notes: `docs/fases/fase-NN.md`.
+- Implementation plans: `docs/plans/YYYY-MM-DD-fase-NN.md`.
 - Threat model: `docs/threat-model.md`, a STRIDE table in Markdown. Update it when a phase changes the attack surface.
+- Learnings: `docs/learnings/YYYY-MM-DD-topic.md`, the user's questions and the answers, one file per session, in Spanish.
 
 ## Seeded vulnerabilities
 
@@ -68,4 +70,14 @@ docs/         plan, ADRs, phase notes, glossary, threat model
 
 ## Commands
 
-To be filled in during phase 1 (install, test, lint, build, run locally).
+Run from `app/`:
+
+```sh
+npm ci                       # install
+npm test                     # node --test (SQLite ExperimentalWarning is expected)
+npm run lint                 # eslint .
+npm start                    # run locally on :3000 (PORT, DB_PATH)
+docker build -t lab-app .    # build the image
+```
+
+Check workflows locally: `docker run --rm -v "$PWD":/repo -w /repo rhysd/actionlint:latest`.
