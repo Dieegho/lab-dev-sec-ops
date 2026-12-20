@@ -15,7 +15,7 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 ## How we work
 
 - One phase at a time. Do not implement anything from a later phase, even if it seems convenient.
-- Each phase starts with a short spec in `docs/fases/fase-NN.md` (scope, what to seed, exit criteria), then an implementation plan, then execution.
+- Each phase starts with a short spec in `docs/phases/phase-NN.md` (scope, what to seed, exit criteria), then an implementation plan, then execution.
 - A phase is done when: a vulnerability or misconfiguration was seeded, the pipeline detected and blocked it, the fix is documented in the phase note, and every new tool has an ADR. The phase note also states which threat from the threat model the phase mitigates.
 - This is a learning lab: when adding a security control, briefly explain what it protects against and why it is placed at that point of the pipeline.
 - Talk to the user in Spanish. Everything committed to the repo (code, comments, docs, commit messages) is in English, except `docs/learnings/`.
@@ -30,8 +30,8 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 
 - ADRs: `docs/adr/NNNN-short-title.md`, one per tool or significant decision. Sections: Context, Decision, Alternatives considered (include the enterprise option from the plan's catalog), Consequences. Read existing ADRs before proposing a change that touches them; add a new ADR to supersede one instead of rewriting it.
 - Glossary: `docs/glossary.md`. Add every new security term the first time it appears (e.g. SAST, SBOM, VEX, OIDC). Keep entries to one or two lines.
-- Phase notes: `docs/fases/fase-NN.md`.
-- Implementation plans: `docs/plans/YYYY-MM-DD-fase-NN.md`.
+- Phase notes: `docs/phases/phase-NN.md`.
+- Implementation plans: `docs/plans/YYYY-MM-DD-phase-NN.md`.
 - Threat model: `docs/threat-model.md`, a STRIDE table in Markdown. Update it when a phase changes the attack surface.
 - Learnings: `docs/learnings/YYYY-MM-DD-topic.md`, the user's questions and the answers, one file per session, in Spanish.
 

@@ -41,7 +41,7 @@ En cada pull request las capas de seguridad corren en paralelo y solo un build v
 ├── policies/       reglas Conftest/OPA y Kyverno
 ├── docs/
 │   ├── adr/        una decisión por herramienta
-│   └── fases/      una nota por fase
+│   └── phases/     una nota por fase
 ├── CLAUDE.md       reglas del proyecto para Claude Code
 └── .github/
     ├── workflows/  CI, seguridad, release y escaneos programados
@@ -78,7 +78,7 @@ La ruta tiene un núcleo de seis fases (10 a 15 semanas a 3 o 4 horas semanales)
 | 9 | Extensión | DAST, secretos y detección | ZAP baseline, gestión de secretos con SOPS y age (External Secrets solo si se hizo la fase 8), Falco opcional | App probada dinámicamente y secretos fuera del repo | 2 a 3 |
 | 10 | Extensión | Postura, métricas y cierre | Scorecard, zizmor y actionlint, comparativa de escáneres (Trivy, Grype, OSV-Scanner), Renovate frente a Dependabot, métricas DORA y tiempos de escaneo, reporte consolidado, README final | README con badges, puntaje de postura y tabla de métricas | 2 |
 
-Criterio de avance entre fases: una fase termina cuando se plantó al menos una vulnerabilidad o error de configuración, el pipeline lo detectó y bloqueó, la corrección quedó documentada en `docs/fases/` y la elección de herramienta en un ADR; la nota indica qué amenaza del modelo mitiga la fase. El lab puede darse por terminado al cerrar cualquier fase.
+Criterio de avance entre fases: una fase termina cuando se plantó al menos una vulnerabilidad o error de configuración, el pipeline lo detectó y bloqueó, la corrección quedó documentada en `docs/phases/` y la elección de herramienta en un ADR; la nota indica qué amenaza del modelo mitiga la fase. El lab puede darse por terminado al cerrar cualquier fase.
 
 ## Prácticas transversales
 
@@ -231,7 +231,7 @@ El repo público funciona como portafolio si cada fase deja evidencia visible y 
 - README con diagrama de arquitectura, badges del pipeline, índice por fases y la tabla de equivalencias GitLab a GitHub.
 - Vulnerabilidades sembradas claramente rotuladas como intencionales, en un PR demo/fase-N por fase que queda abierto y en rojo como evidencia; los secretos falsos usan patrones claramente ficticios para no chocar con la push protection de GitHub.
 - Resultados visibles: SARIF en la pestaña Security, imágenes firmadas en GHCR y releases con SBOM adjunto.
-- Una nota por fase en `docs/fases/` con qué se plantó, qué detectó cada herramienta y cómo se corrigió.
+- Una nota por fase en `docs/phases/` con qué se plantó, qué detectó cada herramienta y cómo se corrigió.
 
 **Trampas a evitar**
 
