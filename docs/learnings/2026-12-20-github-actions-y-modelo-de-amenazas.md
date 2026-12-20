@@ -138,6 +138,40 @@ Es una **lista de chequeo**, no una fórmula: se recorre cada componente pregunt
 - **Falta una fila de Spoofing para la API** ("sin autenticación"), marcada como fuera de alcance por diseño. Es mejor declarar un riesgo aceptado que omitirlo.
 - **Probabilidad e impacto** (alto/medio/bajo) ayudan a priorizar cuando la tabla crezca.
 
+### No entendí la observación sobre T1. ¿Cómo la resolverías?
+
+**El problema en una frase:** la inyección SQL sirve para leer lo que **no deberías poder leer**, pero en esta app **todo ya se puede leer**.
+
+```
+GET /notes                     → devuelve TODAS las notas (legítimo, sin login)
+GET /notes?q=' OR '1'='1       → con el código vulnerable, devuelve TODAS las notas
+```
+
+El atacante obtiene lo mismo que con la petición normal. La lección técnica sigue siendo válida (el test detecta el patrón peligroso), pero el **impacto** declarado no corresponde a esta app.
+
+**Dónde sí duele:** en una app real cada usuario ve solo sus notas, y la consulta lleva un filtro que el usuario no controla:
+
+```sql
+SELECT * FROM notes WHERE owner = 'diego' AND title LIKE '%<q>%'
+```
+
+Con `q = ' OR 1=1 --` queda:
+
+```sql
+SELECT * FROM notes WHERE owner = 'diego' AND title LIKE '%' OR 1=1 --%'
+```
+
+`OR 1=1` vuelve verdadera toda la condición y `--` comenta el resto: se devuelven **las notas de todos los usuarios**. Eso sí es *Information disclosure*.
+
+**Sobre "or alter":** `node:sqlite` compila **una sola sentencia** por `prepare()`, así que `'; DELETE FROM notes; --` falla. Lo que sí se puede es *leer más* (por ejemplo, `UNION SELECT` hacia otras tablas). La categoría correcta es **Information disclosure**, no Tampering.
+
+**Detalle del payload de la demo:** `' OR '1'='1` funciona aquí porque genera `LIKE '%'`, que coincide con todo, no por el `OR`. En una consulta con filtro de dueño no filtraría nada; `' OR 1=1 --` sí.
+
+**Cómo se resolvió (solo documentación, sin agregar login a la app):**
+1. T1 en `docs/threat-model.md` pasó a *Information disclosure*, con el impacto real explicado.
+2. Se agregó **T9** (Spoofing / Information disclosure: la API no tiene autenticación) como **riesgo aceptado, fuera de alcance por diseño**. Declarar un riesgo aceptado es mejor práctica que omitirlo.
+3. `docs/fases/fase-01.md` tiene ahora un párrafo "Limitation on impact" y la descripción del ataque corregida.
+
 ---
 
 ## Otros
@@ -153,3 +187,5 @@ A favor:
 - No contiene nada sensible.
 
 El matiz: `superpowers` es el nombre de un plugin de Claude Code, no un concepto del proyecto, y a quien lee el repo no le dice nada. `docs/plans/` o `docs/fases/plans/` sería más claro. Si se cambia, también hay que actualizar la ruta en `plan-implementer.md`.
+
+**Decisión:** se movió a `docs/plans/` el mismo día, y la ruta quedó registrada en `CLAUDE.md`.

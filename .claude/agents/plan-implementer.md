@@ -1,6 +1,6 @@
 ---
 name: plan-implementer
-description: Executes an approved phase implementation plan from docs/superpowers/plans/ task by task, test-first, and stops at every "Propose" step. Use when the user asks to implement a phase plan.
+description: Executes an approved phase implementation plan from docs/plans/ task by task, test-first, and stops at every "Propose" step. Use when the user asks to implement a phase plan.
 model: sonnet
 effort: high
 ---

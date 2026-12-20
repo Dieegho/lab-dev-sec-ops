@@ -31,6 +31,7 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 - ADRs: `docs/adr/NNNN-short-title.md`, one per tool or significant decision. Sections: Context, Decision, Alternatives considered (include the enterprise option from the plan's catalog), Consequences. Read existing ADRs before proposing a change that touches them; add a new ADR to supersede one instead of rewriting it.
 - Glossary: `docs/glossary.md`. Add every new security term the first time it appears (e.g. SAST, SBOM, VEX, OIDC). Keep entries to one or two lines.
 - Phase notes: `docs/fases/fase-NN.md`.
+- Implementation plans: `docs/plans/YYYY-MM-DD-fase-NN.md`.
 - Threat model: `docs/threat-model.md`, a STRIDE table in Markdown. Update it when a phase changes the attack surface.
 - Learnings: `docs/learnings/YYYY-MM-DD-topic.md`, the user's questions and the answers, one file per session, in Spanish.
 

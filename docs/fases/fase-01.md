@@ -36,14 +36,15 @@ Seeded issue options considered: SQL injection caught by a test (chosen), `eval(
 ## Seeded vulnerability
 
 - **What:** in branch `demo/fase-1`, the `GET /notes?q=` handler builds its SQL by string concatenation, marked `INTENTIONALLY VULNERABLE (phase 1)`.
-- **Attack:** `q=' OR '1'='1` turns the `WHERE` clause into an always-true condition and returns every note (OWASP A03 Injection).
+- **Attack:** `q=' OR '1'='1` breaks out of the string literal and rewrites the query; the resulting `LIKE '%'` matches every title, so every note is returned (OWASP A03 Injection).
 - **Detection:** the security regression test fails, so the `test` job fails, so `ci-ok` fails. The pull request stays open and red as evidence; it is never merged.
 - **Fix:** the parameterized query that lives in `main` (`WHERE title LIKE ?` with a bound value).
 - **Limitation, stated honestly:** in phase 1 nothing *enforces* the red check; a required status check arrives with rulesets in phase 2. The test detects the problem, and the red PR shows it.
+- **Limitation on impact:** the API has no authentication and `GET /notes` already returns every note (threat T9, accepted), so in this app the injection reveals nothing that was not public. The lesson is the pattern: in a multi-user app the query would carry an owner filter (`WHERE owner = ? AND title LIKE …`), and a payload such as `' OR 1=1 --` would bypass it and return every user's notes.
 
 ## Threat mitigated
 
-Threat model entry T1: Tampering / Information disclosure through SQL injection in the notes search.
+Threat model entry T1: Information disclosure through SQL injection in the notes search.
 
 ## Exit criteria
 
