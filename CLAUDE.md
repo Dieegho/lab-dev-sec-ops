@@ -18,6 +18,7 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 - Each phase starts with a short spec in `docs/phases/phase-NN.md` (scope, what to seed, exit criteria), then an implementation plan, then execution.
 - A phase is done when: a vulnerability or misconfiguration was seeded, the pipeline detected and blocked it, the fix is documented in the phase note, and every new tool has an ADR. The phase note also states which threat from the threat model the phase mitigates.
 - This is a learning lab: when adding a security control, briefly explain what it protects against and why it is placed at that point of the pipeline.
+- For "why" and "how does this work" questions, the read-only `teacher` agent (`.claude/agents/teacher.md`) explains and suggests improvements without touching code; with the user's approval it saves the Q&A to `docs/learnings/`.
 - Talk to the user in Spanish. Everything committed to the repo (code, comments, docs, commit messages) is in English, except `docs/learnings/`.
 
 ## Git
