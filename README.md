@@ -2,7 +2,7 @@
 
 A personal DevSecOps learning lab: a minimal Node.js notes API wrapped in a GitHub Actions pipeline that adds one security layer per phase, using only free and open source tools. AWS is emulated locally; nothing here costs money.
 
-Vulnerabilities are seeded in pull requests from `demo/fase-N` branches. The pipeline must detect and block them. They are never merged into `main`.
+Vulnerabilities are seeded in pull requests from `demo-vulnerabilities/phase-N` branches. The pipeline must detect and block them. They are never merged into `main`.
 
 The full plan is in [`docs/plan.md`](docs/plan.md) (in Spanish). Rules for working in the repo are in [`CLAUDE.md`](CLAUDE.md).
 
@@ -34,4 +34,4 @@ Endpoints: `GET /health`, `POST /notes` (`{"title": "...", "body": "..."}`), `GE
 
 ## Resumen en español
 
-Laboratorio personal de DevSecOps: una API de notas mínima en Node.js dentro de un pipeline de GitHub Actions que agrega una capa de seguridad por fase, solo con herramientas gratuitas y de código abierto. AWS se emula en local y no tiene costo. Las vulnerabilidades se siembran en pull requests de ramas `demo/fase-N`, el pipeline debe detectarlas y bloquearlas, y nunca se integran en `main`. La fase 1 deja la base: app, tests, Dockerfile y CI, más el modelo de amenazas, el glosario y el primer ADR. El plan completo está en `docs/plan.md`.
+Laboratorio personal de DevSecOps: una API de notas mínima en Node.js dentro de un pipeline de GitHub Actions que agrega una capa de seguridad por fase, solo con herramientas gratuitas y de código abierto. AWS se emula en local y no tiene costo. Las vulnerabilidades se siembran en pull requests de ramas `demo-vulnerabilities/phase-N`, el pipeline debe detectarlas y bloquearlas, y nunca se integran en `main`. La fase 1 deja la base: app, tests, Dockerfile y CI, más el modelo de amenazas, el glosario y el primer ADR. El plan completo está en `docs/plan.md`.

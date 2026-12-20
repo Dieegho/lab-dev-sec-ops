@@ -37,7 +37,7 @@ The full plan lives in `docs/plan.md`. Read it before starting any phase.
 
 ## Seeded vulnerabilities
 
-- Seeded vulnerabilities live only in pull requests from branches named `demo/fase-N`. They are never merged into `main`.
+- Seeded vulnerabilities live only in pull requests from branches named `demo-vulnerabilities/phase-N`. They are never merged into `main`.
 - Mark seeded code with a comment `INTENTIONALLY VULNERABLE (phase N)`.
 - Fake secrets must use obviously fictitious patterns so GitHub push protection does not block the push. Never generate something that could be a real credential.
 
