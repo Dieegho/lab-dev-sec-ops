@@ -1,6 +1,6 @@
 # Phase 1: Base
 
-Status: in progress (base implemented, awaiting PR; seeded demo pending)
+Status: done (2026-12-20)
 
 ## Intent
 
@@ -48,10 +48,10 @@ Threat model entry T1: Information disclosure through SQL injection in the notes
 
 ## Exit criteria
 
-- [ ] PR to `main` with the app, tests, Dockerfile, CI and docs: `ci-ok` green.
-- [ ] PR from `demo-vulnerabilities/phase-1` with the seeded injection: `test` and `ci-ok` red, left open.
-- [ ] ADR 0001 records the stack and test runner, including the enterprise alternative.
-- [ ] Threat model, glossary and README exist; this note links the demo PR and records the result.
+- [x] PR to `main` with the app, tests, Dockerfile, CI and docs: `ci-ok` green.
+- [x] PR from `demo-vulnerabilities/phase-1` with the seeded injection: `test` and `ci-ok` red, left open.
+- [x] ADR 0001 records the stack and test runner, including the enterprise alternative.
+- [x] Threat model, glossary and README exist; this note links the demo PR and records the result.
 
 ## Left to the builder
 
@@ -59,4 +59,12 @@ Exact file layout inside `app/`, test structure, and the pinned SHA of each acti
 
 ## Result
 
-To be completed after the demo PR runs.
+- **Base:** [PR #1](https://github.com/Dieegho/lab-dev-sec-ops/pull/1) merged into `main` with `lint`, `test`, `build` and `ci-ok` green.
+- **Seeded demo:** [PR #5](https://github.com/Dieegho/lab-dev-sec-ops/pull/5) replaces the bound query with `` `SELECT * FROM notes WHERE title LIKE '%${q}%'` ``. Locally and in CI, 10 of 11 tests pass; only `GET /notes does not leak notes through SQL injection` fails. `test` and `ci-ok` are red, `lint` and `build` are green. The PR stays open and is never merged.
+- **Fix:** none needed on `main`; the parameterized query (`LIKE '%' || ? || '%'` with a bound value) is the fix, and the regression test keeps it from coming back.
+
+What the run taught:
+
+- A test that encodes the attack is a real security gate: it caught the injection before any scanner exists.
+- ESLint stayed green on the vulnerable code. Linters check style and simple patterns, not data flow from input to query; that gap is what SAST (CodeQL, phase 3) covers.
+- The red check informs but does not block: GitHub still allows merging PR #5. Making `ci-ok` a required check is phase 2.
