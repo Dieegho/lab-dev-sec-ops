@@ -35,8 +35,8 @@ export function createApp(db) {
     const { q } = req.query;
     if (q === undefined) return res.json(db.prepare('SELECT * FROM notes').all());
     if (typeof q !== 'string') return bad(res, 'q must be a single string');
-    // shortcut: % and _ in q act as wildcards, escape them if exact matching is ever needed
-    res.json(db.prepare("SELECT * FROM notes WHERE title LIKE '%' || ? || '%'").all(q));
+    // INTENTIONALLY VULNERABLE (phase 1): user input concatenated into SQL. Never merge.
+    res.json(db.prepare(`SELECT * FROM notes WHERE title LIKE '%${q}%'`).all());
   });
 
   return app;
