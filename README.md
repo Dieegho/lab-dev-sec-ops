@@ -10,7 +10,7 @@ The full plan is in [`docs/plan.md`](docs/plan.md) (in Spanish). Rules for worki
 
 | Phase | Focus | Note |
 | --- | --- | --- |
-| 1 | Base: app, tests, Dockerfile, CI | [fase-01](docs/fases/fase-01.md) |
+| 1 | Base: app, tests, Dockerfile, CI | [phase-01](docs/phases/phase-01.md) |
 | 2 to 6 | Core: repo hardening, code and dependency scanning, GitHub environments, IaC, supply chain | planned in the plan |
 | 7 to 10 | Extension | planned in the plan |
 

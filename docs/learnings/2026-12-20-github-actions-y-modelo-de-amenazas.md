@@ -170,7 +170,7 @@ SELECT * FROM notes WHERE owner = 'diego' AND title LIKE '%' OR 1=1 --%'
 **Cómo se resolvió (solo documentación, sin agregar login a la app):**
 1. T1 en `docs/threat-model.md` pasó a *Information disclosure*, con el impacto real explicado.
 2. Se agregó **T9** (Spoofing / Information disclosure: la API no tiene autenticación) como **riesgo aceptado, fuera de alcance por diseño**. Declarar un riesgo aceptado es mejor práctica que omitirlo.
-3. `docs/fases/fase-01.md` tiene ahora un párrafo "Limitation on impact" y la descripción del ataque corregida.
+3. `docs/phases/phase-01.md` tiene ahora un párrafo "Limitation on impact" y la descripción del ataque corregida.
 
 ---
 
@@ -186,6 +186,6 @@ A favor:
 - Los checkboxes marcados dejan una traza de qué se ejecutó.
 - No contiene nada sensible.
 
-El matiz: `superpowers` es el nombre de un plugin de Claude Code, no un concepto del proyecto, y a quien lee el repo no le dice nada. `docs/plans/` o `docs/fases/plans/` sería más claro. Si se cambia, también hay que actualizar la ruta en `plan-implementer.md`.
+El matiz: `superpowers` es el nombre de un plugin de Claude Code, no un concepto del proyecto, y a quien lee el repo no le dice nada. `docs/plans/` o `docs/phases/plans/` sería más claro. Si se cambia, también hay que actualizar la ruta en `plan-implementer.md`.
 
 **Decisión:** se movió a `docs/plans/` el mismo día, y la ruta quedó registrada en `CLAUDE.md`.
